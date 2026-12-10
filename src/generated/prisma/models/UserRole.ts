@@ -27,71 +27,55 @@ export type AggregateUserRole = {
 }
 
 export type UserRoleAvgAggregateOutputType = {
-  id: number | null
   userId: number | null
   roleId: number | null
 }
 
 export type UserRoleSumAggregateOutputType = {
-  id: number | null
   userId: number | null
   roleId: number | null
 }
 
 export type UserRoleMinAggregateOutputType = {
-  id: number | null
   userId: number | null
   roleId: number | null
-  createdAt: Date | null
 }
 
 export type UserRoleMaxAggregateOutputType = {
-  id: number | null
   userId: number | null
   roleId: number | null
-  createdAt: Date | null
 }
 
 export type UserRoleCountAggregateOutputType = {
-  id: number
   userId: number
   roleId: number
-  createdAt: number
   _all: number
 }
 
 
 export type UserRoleAvgAggregateInputType = {
-  id?: true
   userId?: true
   roleId?: true
 }
 
 export type UserRoleSumAggregateInputType = {
-  id?: true
   userId?: true
   roleId?: true
 }
 
 export type UserRoleMinAggregateInputType = {
-  id?: true
   userId?: true
   roleId?: true
-  createdAt?: true
 }
 
 export type UserRoleMaxAggregateInputType = {
-  id?: true
   userId?: true
   roleId?: true
-  createdAt?: true
 }
 
 export type UserRoleCountAggregateInputType = {
-  id?: true
   userId?: true
   roleId?: true
-  createdAt?: true
   _all?: true
 }
 
@@ -182,10 +166,8 @@ export type UserRoleGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type UserRoleGroupByOutputType = {
-  id: number
   userId: number
   roleId: number
-  createdAt: Date
   _count: UserRoleCountAggregateOutputType | null
   _avg: UserRoleAvgAggregateOutputType | null
   _sum: UserRoleSumAggregateOutputType | null
@@ -212,41 +194,33 @@ export type UserRoleWhereInput = {
   AND?: Prisma.UserRoleWhereInput | Prisma.UserRoleWhereInput[]
   OR?: Prisma.UserRoleWhereInput[]
   NOT?: Prisma.UserRoleWhereInput | Prisma.UserRoleWhereInput[]
-  id?: Prisma.IntFilter<"UserRole"> | number
   userId?: Prisma.IntFilter<"UserRole"> | number
   roleId?: Prisma.IntFilter<"UserRole"> | number
-  createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
 }
 
 export type UserRoleOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   role?: Prisma.RoleOrderByWithRelationInput
 }
 
 export type UserRoleWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
   userId_roleId?: Prisma.UserRoleUserIdRoleIdCompoundUniqueInput
   AND?: Prisma.UserRoleWhereInput | Prisma.UserRoleWhereInput[]
   OR?: Prisma.UserRoleWhereInput[]
   NOT?: Prisma.UserRoleWhereInput | Prisma.UserRoleWhereInput[]
   userId?: Prisma.IntFilter<"UserRole"> | number
   roleId?: Prisma.IntFilter<"UserRole"> | number
-  createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
-}, "id" | "userId_roleId">
+}, "userId_roleId">
 
 export type UserRoleOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
   _count?: Prisma.UserRoleCountOrderByAggregateInput
   _avg?: Prisma.UserRoleAvgOrderByAggregateInput
   _max?: Prisma.UserRoleMaxOrderByAggregateInput
@@ -258,54 +232,42 @@ export type UserRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserRoleScalarWhereWithAggregatesInput | Prisma.UserRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserRoleScalarWhereWithAggregatesInput | Prisma.UserRoleScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"UserRole"> | number
   userId?: Prisma.IntWithAggregatesFilter<"UserRole"> | number
   roleId?: Prisma.IntWithAggregatesFilter<"UserRole"> | number
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserRole"> | Date | string
 }
 
 export type UserRoleCreateInput = {
-  createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserRolesInput
   role: Prisma.RoleCreateNestedOneWithoutUserRolesInput
 }
 
 export type UserRoleUncheckedCreateInput = {
-  id?: number
   userId: number
   roleId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleUpdateInput = {
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserRolesNestedInput
   role?: Prisma.RoleUpdateOneRequiredWithoutUserRolesNestedInput
 }
 
 export type UserRoleUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserRoleCreateManyInput = {
-  id?: number
   userId: number
   roleId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleUpdateManyMutationInput = {
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+
 }
 
 export type UserRoleUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserRoleListRelationFilter = {
@@ -324,34 +286,26 @@ export type UserRoleUserIdRoleIdCompoundUniqueInput = {
 }
 
 export type UserRoleCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type UserRoleAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
 
 export type UserRoleMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type UserRoleMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type UserRoleSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
 }
@@ -441,14 +395,11 @@ export type UserRoleUncheckedUpdateManyWithoutRoleNestedInput = {
 }
 
 export type UserRoleCreateWithoutUserInput = {
-  createdAt?: Date | string
   role: Prisma.RoleCreateNestedOneWithoutUserRolesInput
 }
 
 export type UserRoleUncheckedCreateWithoutUserInput = {
-  id?: number
   roleId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleCreateOrConnectWithoutUserInput = {
@@ -481,21 +432,16 @@ export type UserRoleScalarWhereInput = {
   AND?: Prisma.UserRoleScalarWhereInput | Prisma.UserRoleScalarWhereInput[]
   OR?: Prisma.UserRoleScalarWhereInput[]
   NOT?: Prisma.UserRoleScalarWhereInput | Prisma.UserRoleScalarWhereInput[]
-  id?: Prisma.IntFilter<"UserRole"> | number
   userId?: Prisma.IntFilter<"UserRole"> | number
   roleId?: Prisma.IntFilter<"UserRole"> | number
-  createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
 }
 
 export type UserRoleCreateWithoutRoleInput = {
-  createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserRolesInput
 }
 
 export type UserRoleUncheckedCreateWithoutRoleInput = {
-  id?: number
   userId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleCreateOrConnectWithoutRoleInput = {
@@ -525,88 +471,66 @@ export type UserRoleUpdateManyWithWhereWithoutRoleInput = {
 }
 
 export type UserRoleCreateManyUserInput = {
-  id?: number
   roleId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleUpdateWithoutUserInput = {
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role?: Prisma.RoleUpdateOneRequiredWithoutUserRolesNestedInput
 }
 
 export type UserRoleUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserRoleUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   roleId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserRoleCreateManyRoleInput = {
-  id?: number
   userId: number
-  createdAt?: Date | string
 }
 
 export type UserRoleUpdateWithoutRoleInput = {
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserRolesNestedInput
 }
 
 export type UserRoleUncheckedUpdateWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserRoleUncheckedUpdateManyWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type UserRoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   roleId?: boolean
-  createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userRole"]>
 
 export type UserRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   roleId?: boolean
-  createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userRole"]>
 
 export type UserRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   roleId?: boolean
-  createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userRole"]>
 
 export type UserRoleSelectScalar = {
-  id?: boolean
   userId?: boolean
   roleId?: boolean
-  createdAt?: boolean
 }
 
-export type UserRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "roleId" | "createdAt", ExtArgs["result"]["userRole"]>
+export type UserRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "roleId", ExtArgs["result"]["userRole"]>
 export type UserRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
@@ -627,10 +551,8 @@ export type $UserRolePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     role: Prisma.$RolePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
     userId: number
     roleId: number
-    createdAt: Date
   }, ExtArgs["result"]["userRole"]>
   composites: {}
 }
@@ -714,8 +636,8 @@ export interface UserRoleDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 UserRoles
    * const userRoles = await prisma.userRole.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const userRoleWithIdOnly = await prisma.userRole.findMany({ select: { id: true } })
+   * // Only select the `userId`
+   * const userRoleWithUserIdOnly = await prisma.userRole.findMany({ select: { userId: true } })
    * 
    */
   findMany<T extends UserRoleFindManyArgs>(args?: Prisma.SelectSubset<T, UserRoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -759,9 +681,9 @@ export interface UserRoleDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many UserRoles and only return the `id`
-   * const userRoleWithIdOnly = await prisma.userRole.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many UserRoles and only return the `userId`
+   * const userRoleWithUserIdOnly = await prisma.userRole.createManyAndReturn({
+   *   select: { userId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -850,9 +772,9 @@ export interface UserRoleDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more UserRoles and only return the `id`
-   * const userRoleWithIdOnly = await prisma.userRole.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more UserRoles and only return the `userId`
+   * const userRoleWithUserIdOnly = await prisma.userRole.updateManyAndReturn({
+   *   select: { userId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1056,10 +978,8 @@ export interface Prisma__UserRoleClient<T, Null = never, ExtArgs extends runtime
  * Fields of the UserRole model
  */
 export interface UserRoleFieldRefs {
-  readonly id: Prisma.FieldRef<"UserRole", 'Int'>
   readonly userId: Prisma.FieldRef<"UserRole", 'Int'>
   readonly roleId: Prisma.FieldRef<"UserRole", 'Int'>
-  readonly createdAt: Prisma.FieldRef<"UserRole", 'DateTime'>
 }
     
 
