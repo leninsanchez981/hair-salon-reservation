@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum PaymentType {
+  DEPOSIT
+  BALANCE
+  REFUND
+}
+
+enum CancellationResolution {
+  RESCHEDULE
+  REFUND
+}
+
+enum AuditAction {
+  INSERT
+  UPDATE
+  SOFT_DELETE
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  fullName     String        @map("full_name") @db.VarChar(150)
+  email        String        @unique @db.VarChar(150)
+  passwordHash String        @map("password_hash") @db.VarChar(255)
+  phone        String?       @db.VarChar(20)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
+  userRoles    UserRole[]
+  reservations Reservation[]
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  name            String           @unique @db.VarChar(50)
+  description     String?          @db.Text
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  deletedAt       DateTime?        @map("deleted_at")
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id              Int              @id @default(autoincrement())
+  name            String           @unique @db.VarChar(100)
+  description     String?          @db.Text
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  deletedAt       DateTime?        @map("deleted_at")
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  roleId    Int      @map("role_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       Int @map("role_id")
+  permissionId Int @map("permission_id")
+
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Employee {
+  id               Int               @id @default(autoincrement())
+  fullName         String            @map("full_name") @db.VarChar(150)
+  email            String            @db.VarChar(150)
+  phone            String            @db.VarChar(20)
+  active           Boolean           @default(true)
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  deletedAt        DateTime?         @map("deleted_at")
+  employeeServices EmployeeService[]
+  schedules        Schedule[]
+  reservations     Reservation[]
+
+  @@map("employees")
+}
+
+model Service {
+  id               Int               @id @default(autoincrement())
+  name             String            @db.VarChar(120)
+  description      String?
+  price            Decimal           @db.Decimal(10, 2)
+  durationMinutes  Int               @map("duration_minutes")
+  active           Boolean           @default(true)
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  deletedAt        DateTime?         @map("deleted_at")
+  employeeServices EmployeeService[]
+  reservations     Reservation[]
+
+  @@map("services")
+}
+
+model EmployeeService {
+  employeeId Int @map("employee_id")
+  serviceId  Int @map("service_id")
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+  service  Service  @relation(fields: [serviceId], references: [id])
+
+  @@id([employeeId, serviceId])
+  @@map("employee_services")
+}
+
+model Schedule {
+  id         Int       @id @default(autoincrement())
+  employeeId Int       @map("employee_id")
+  dayOfWeek  Int       @map("day_of_week")
+  startTime  DateTime  @map("start_time") @db.Time
+  endTime    DateTime  @map("end_time") @db.Time
+  active     Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@map("schedules")
+}
+
+model Reservation {
+  id          Int               @id @default(autoincrement())
+  userId      Int               @map("user_id")
+  employeeId  Int               @map("employee_id")
+  serviceId   Int               @map("service_id")
+  startAt     DateTime          @map("start_at")
+  endAt       DateTime          @map("end_at")
+  status      ReservationStatus @default(PENDING)
+  totalAmount Decimal           @map("total_amount") @db.Decimal(10, 2)
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+  deletedAt   DateTime?         @map("deleted_at")
+
+  user         User                     @relation(fields: [userId], references: [id])
+  employee     Employee                 @relation(fields: [employeeId], references: [id])
+  service      Service                  @relation(fields: [serviceId], references: [id])
+  payments     Payment[]
+  cancellation ReservationCancellation?
+
+  @@map("reservations")
+}
+
+model Payment {
+  id            Int           @id @default(autoincrement())
+  reservationId Int           @map("reservation_id")
+  amount        Decimal       @db.Decimal(10, 2)
+  paymentType   PaymentType   @map("payment_type")
+  paymentStatus PaymentStatus @map("payment_status")
+  paidAt        DateTime?     @map("paid_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+
+  @@map("payments")
+}
+
+model ReservationCancellation {
+  id                Int                    @id @default(autoincrement())
+  reservationId     Int                    @unique @map("reservation_id")
+  reason            String                 @db.Text
+  resolutionType    CancellationResolution @map("resolution_type")
+  resolutionDetails String?                @map("resolution_details") @db.Text
+  createdAt         DateTime               @default(now()) @map("created_at")
+
+  reservation Reservation @relation(fields: [reservationId], references: [id])
+
+  @@map("reservation_cancellations")
+}
+
+model AuditLog {
+  id        Int         @id @default(autoincrement())
+  userId    Int         @map("user_id")
+  actorType String      @map("actor_type") @db.VarChar(20)
+  tableName String      @map("table_name") @db.VarChar(100)
+  recordId  Int         @map("record_id")
+  action    AuditAction
+  oldValues Json?       @map("old_values")
+  newValues Json?       @map("new_values")
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
