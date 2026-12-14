@@ -40,7 +40,7 @@ enum AuditAction {
 model User {
   id           Int           @id @default(autoincrement())
   fullName     String        @map("full_name") @db.VarChar(150)
-  email String @unique       @db.VarChar(150)
+  email        String        @unique @db.VarChar(150)
   passwordHash String        @map("password_hash") @db.VarChar(255)
   phone        String?       @db.VarChar(20)
   createdAt    DateTime      @default(now()) @map("created_at")
@@ -78,18 +78,18 @@ model Permission {
   @@map("permissions")
 }
 
-
 model UserRole {
-  userId Int @map("user_id")
-  roleId Int @map("role_id")
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  roleId    Int      @map("role_id")
+  createdAt DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id])
   role Role @relation(fields: [roleId], references: [id])
 
-  @@id([userId, roleId])
+  @@unique([userId, roleId])
   @@map("user_roles")
 }
-
 
 model RolePermission {
   roleId       Int @map("role_id")
