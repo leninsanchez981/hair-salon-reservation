@@ -1,1 +1,0 @@
-export const USER_ROLE_REPOSITORY = Symbol('USER_ROLE_REPOSITORY');
