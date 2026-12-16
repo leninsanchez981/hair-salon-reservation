@@ -1,4 +1,5 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateCancellationDto } from './create-cancellation.dto.js';
+﻿import { IsOptional, IsString } from 'class-validator';
 
-export class UpdateCancellationDto extends PartialType(CreateCancellationDto) {}
+export class UpdateCancellationDto {
+  @IsOptional() @IsString() resolutionDetails?: string;
+}

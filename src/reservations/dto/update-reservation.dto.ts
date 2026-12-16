@@ -1,4 +1,7 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateReservationDto } from './create-reservation.dto.js';
+﻿import { IsIn, IsOptional } from 'class-validator';
 
-export class UpdateReservationDto extends PartialType(CreateReservationDto) {}
+export class UpdateReservationDto {
+  @IsOptional()
+  @IsIn(['PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED'])
+  status?: 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
+}

@@ -1,4 +1,6 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreatePaymentDto } from './create-payment.dto.js';
+﻿import { IsIn } from 'class-validator';
 
-export class UpdatePaymentDto extends PartialType(CreatePaymentDto) {}
+export class UpdatePaymentDto {
+  @IsIn(['PENDING', 'PAID', 'REFUNDED'])
+  paymentStatus: 'PENDING' | 'PAID' | 'REFUNDED';
+}

@@ -1,26 +1,46 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuditLogDto } from './dto/create-audit-log.dto.js';
-import { UpdateAuditLogDto } from './dto/update-audit-log.dto.js';
+﻿import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class AuditLogsService {
-  create(createAuditLogDto: CreateAuditLogDto) {
-    return 'This action adds a new auditLog';
-  }
+  constructor(private readonly prisma: PrismaService) {}
 
   findAll() {
-    return `This action returns all auditLogs`;
+    return this.prisma.auditLog.findMany({
+      select: {
+        id: true,
+        userId: true,
+        actorType: true,
+        tableName: true,
+        recordId: true,
+        action: true,
+        oldValues: true,
+        newValues: true,
+        createdAt: true,
+        user: { select: { id: true, fullName: true, email: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 200,
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} auditLog`;
-  }
-
-  update(id: number, updateAuditLogDto: UpdateAuditLogDto) {
-    return `This action updates a #${id} auditLog`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} auditLog`;
+  async findOne(id: number) {
+    const item = await this.prisma.auditLog.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        userId: true,
+        actorType: true,
+        tableName: true,
+        recordId: true,
+        action: true,
+        oldValues: true,
+        newValues: true,
+        createdAt: true,
+        user: { select: { id: true, fullName: true, email: true } },
+      },
+    });
+    if (!item) throw new NotFoundException(`No existe el registro de auditorÃ­a con ID ${id}`);
+    return item;
   }
 }

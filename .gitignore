@@ -57,3 +57,27 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+
+# Backups temporales del desarrollo
+/backup-*/
+
+# Scripts auxiliares de automatización y diagnóstico
+/configurar-*.ps1
+/diagnostico-*.ps1
+/reparar-*.ps1
+
+# Reportes de diagnóstico
+/diagnostico-*.txt
+
+# Variables de entorno
+.env.*
+!.env.example
+
+# Archivos temporales de Prisma y herramientas
+*.tsbuildinfo
+
+
+
+# Instrucciones auxiliares locales
+/AGENTS.md
